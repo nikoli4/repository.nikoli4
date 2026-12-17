@@ -154,7 +154,7 @@ Remove-Item $TempTar -Force
 # Remove development-only files from release export.
 # Source Git repositories remain unchanged.
 $ExcludedDirectories = @(
-    "tests",
+    "tests", "tools",
     ".build",
     ".github",
     ".vscode",
@@ -170,7 +170,7 @@ $ExcludedFiles = @(
     "pytest.ini",
     "GitVersion.yml",
     "NOTES.md",
-    "requirements.txt"
+    "requirements.txt", ".pypirc", "MANIFEST.in", "setup.cfg", "setup.py"
 )
 
 Get-ChildItem $ExportRoot -Recurse -Directory -Force |
